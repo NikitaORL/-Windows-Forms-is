@@ -84,12 +84,22 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Images2\e34.jpg" />
+    <Content Include="Images2\khabib.jpg" />
+    <Content Include="Images2\knopka.jpg" />
+    <Content Include="Images2\koljan.jpg" />
+    <Content Include="Images2\kruzak.jpg" />
+    <Content Include="Images3\bmw.jpg" />
+    <Content Include="Images3\mercedes.jpg" />
+    <Content Include="Images3\TTHK.jpg" />
+    <Content Include="Images3\vkladka1.jpg" />
     <Content Include="Images\about.png" />
     <Content Include="Images\close_box_red.png" />
     <Content Include="Images\esimene.jpg" />
     <Content Include="Images\menu.xml" />
     <Content Include="Images\teine.jpg" />
     <Content Include="Images\kolmas.jpg" />
+    <Content Include="Images\vazno.jpg" />
     <Content Include="Sound\mixkit.wav" />
   </ItemGroup>
   <ItemGroup>

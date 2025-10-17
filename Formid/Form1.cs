@@ -1,24 +1,5 @@
 ﻿using Microsoft.VisualBasic;
 using System;
-using System.Data;
-using System.Drawing;
-using System.Media;
-using System.Windows.Forms;
-
-Conversation opened. 1 read message.
-
-Skip to content
-Using Gmail with screen readers
-20 of 2,335
-(no subject)
-Inbox
-
-Nikita Orlenko <nikita.orlenko234@gmail.com>
-Wed, Oct 15, 7:03 PM(2 days ago)
-to me
-
-using Microsoft.VisualBasic;
-using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -59,11 +40,15 @@ namespace FormElements
             tn.Nodes.Add(new TreeNode("Märkeruut"));
             tn.Nodes.Add(new TreeNode("Radionupp"));
             tn.Nodes.Add(new TreeNode("Tekstkast-TextBox"));
+            tn.Nodes.Add(new TreeNode("Meie Tekst Box!!!!"));
             tn.Nodes.Add(new TreeNode("Kaart"));
             tn.Nodes.Add(new TreeNode("MessageBox"));
             tn.Nodes.Add(new TreeNode("ListBox"));
             tn.Nodes.Add(new TreeNode("DataGridView"));
             tn.Nodes.Add(new TreeNode("MainMenu"));
+            tn.Nodes.Add(new TreeNode("Meie TabControl"));
+
+
             //nupp
             btn = new Button();
             btn.Text = "Vajuta siia";
@@ -85,7 +70,7 @@ namespace FormElements
             pic.Size = new Size(50, 50);
             pic.Location = new Point(150, 60);
             pic.SizeMode = PictureBoxSizeMode.StretchImage;
-            pic.Image = Image.FromFile(@"..\..\Images\close_box_red.png");
+            try { pic.Image = Image.FromFile(@"..\..\Images\close_box_red.png"); } catch { }
             pic.DoubleClick += Pic_DoubleClick;
 
             // на ветке в Pilt это PictureBox2
@@ -93,7 +78,7 @@ namespace FormElements
             pic2.Size = new Size(250, 250);
             pic2.Location = new Point(250, 60);
             pic2.SizeMode = PictureBoxSizeMode.StretchImage;
-            pic2.Image = Image.FromFile(@"..\..\Images2\knopka.jpg");
+            try { pic2.Image = Image.FromFile(@"..\..\Images2\knopka.jpg"); } catch { }
             pic2.DoubleClick += Pic2_DoubleClick;
 
 
@@ -105,11 +90,11 @@ namespace FormElements
         //ВТОРАЯ ФУНКЦИЯ ЧТОБЫ ПО ДВОЙНОМУ КЛИКУ РАБОТАЛА СМЕНА КАРТИНКОК. Я СКОПИРОВАЛ И ИЗМЕНИЛ НАЗВАНИЕ НА PIC2X
         private void Pic2_DoubleClick(object sender, EventArgs e)
         {   //Double_Click -> carusel (3-4 images) 1-2-3-4-1-2-3-4-...
-            string[] images = { "e34.jpg", "hasbik.jpg", "khabib.jpg", "Koljan.jpg", "kruzak.jpg" };
+            string[] images = { "e34.jpg", "khabib.jpg", "koljan.jpg", "kruzak.jpg" };
             string fail = images[click];
-            pic2.Image = Image.FromFile(@"..\..\Images2\" + fail);
+            try { pic2.Image = Image.FromFile(@"..\..\Images2\" + fail); } catch { }
             click++;
-            if (click == 5) { click = 0; }
+            if (click == 4) { click = 0; }
         }
 
         //ФУНКЦИЯ ДЛЯ ПЕРВОГО PICTURE BOX
@@ -117,7 +102,7 @@ namespace FormElements
         {   //Double_Click -> carusel (3-4 images) 1-2-3-4-1-2-3-4-...
             string[] images = { "esimene.jpg", "teine.jpg", "kolmas.jpg" };
             string fail = images[click];
-            pic.Image = Image.FromFile(@"..\..\Images\" + fail);
+            try { pic.Image = Image.FromFile(@"..\..\Images\" + fail); } catch { }
             click++;
             if (click == 3) { click = 0; }
         }
@@ -126,11 +111,7 @@ namespace FormElements
         private void Lbl_MouseLeave(object sender, EventArgs e)
         {
             lbl.BackColor = Color.Transparent;
-            Form1 Form = new Form1();
-            Form.Show();
-            this.Hide();
-
-
+            // Убрали перезапуск формы: Form1 Form = new Form1(); Form.Show(); this.Hide();
         }
 
         private void Lbl_MouseHover(object sender, EventArgs e)
@@ -140,18 +121,24 @@ namespace FormElements
 
         private void Btn_Click(object sender, EventArgs e)
         {
-            using (var soundPlayer = new SoundPlayer(@"..\..\Sound\mixkit.wav")) { soundPlayer.Play(); }
+            try { using (var soundPlayer = new SoundPlayer(@"..\..\Sound\mixkit.wav")) { soundPlayer.Play(); } } catch { }
 
+            // Если у тебя есть CustomForm - включи эти строки. Пока закомментировал, чтобы код компилировался.
+            /*
             CustomForm customMessage = new CustomForm(
-           "Minu oma teade",
-           "Tee oma valik",
-           "Kivi!",
-           "Käärid!",
-           "Paber!",
-           "Vali ise!"
-           );
+               "Minu oma teade",
+               "Tee oma valik",
+               "Kivi!",
+               "Käärid!",
+               "Paber!",
+               "Vali ise!"
+               );
             customMessage.StartPosition = FormStartPosition.CenterParent;
             customMessage.ShowDialog();
+            */
+
+            // Временная замена, если нет CustomForm
+            MessageBox.Show("Minu oma teade\nTee oma valik", "CustomMessage (fallback)");
         }
 
         //ЗДЕСЬ ИДЕТ ОТОБРОЖЕНИЕ (Я РАНЕЕ СОЗДАЛ PICTUREBOX2 И ТУТ Я ЕГО ПОКАЗЫВАЮ - PIC2)
@@ -159,97 +146,101 @@ namespace FormElements
         {
             if (e.Node.Text == "Nupp")
             {
-                this.Controls.Add(btn);
+                if (!this.Controls.Contains(btn)) this.Controls.Add(btn);
             }
             else if (e.Node.Text == "Silt")
             {
-                this.Controls.Add(lbl);
+                if (!this.Controls.Contains(lbl)) this.Controls.Add(lbl);
             }
             else if (e.Node.Text == "Pilt")
             {
-                this.Controls.Add(pic);
-                this.Controls.Add(pic2);
+                if (!this.Controls.Contains(pic)) this.Controls.Add(pic);
+                if (!this.Controls.Contains(pic2)) this.Controls.Add(pic2);
             }
             else if (e.Node.Text == "Märkeruut")
             {
                 //-------------------------------------------------------------------------------------------------------------
                 //штучки где можно ставить галочки
-                c_btn1 = new CheckBox();
-                c_btn1.Text = "Vali mind";
-                c_btn1.Size = new Size(c_btn1.Text.Length * 9, 20);
-                c_btn1.Location = new Point(310, 420);
-                c_btn1.CheckedChanged += C_btn1_CheckedChanged;
+                if (c_btn1 == null)
+                {
+                    c_btn1 = new CheckBox();
+                    c_btn1.Text = "Vali mind";
+                    c_btn1.Size = new Size(c_btn1.Text.Length * 9, 20);
+                    c_btn1.Location = new Point(310, 420);
+                    c_btn1.CheckedChanged += C_btn1_CheckedChanged;
 
-                c_btn2 = new CheckBox();
-                c_btn2.Size = new Size(100, 100);
-                c_btn2.Image = Image.FromFile(@"..\..\Images\about.png");
-                c_btn2.Location = new Point(310, 450);
-
-
-                c_btn3 = new CheckBox();
-                c_btn3.Size = new Size(100, 100);
-                c_btn3.Image = Image.FromFile(@"..\..\Images\vazno.jpg");
-                c_btn3.Location = new Point(250, 250);
-                c_btn3.CheckedChanged += C_btn3_CheckedChanged;
-
-                c_btn4 = new CheckBox();
-                c_btn4.Text = "Heleda teema";
-                c_btn4.Size = new Size(c_btn4.Text.Length * 9, 20);
-                c_btn4.Location = new Point(150, 60);
-                c_btn4.BackColor = Color.LightGray; //фон
-                c_btn4.CheckedChanged += C_btn4_CheckedChanged;
-
-                c_btn5 = new CheckBox();
-                c_btn5.Text = "Tumeda teema";
-                c_btn5.Size = new Size(c_btn5.Text.Length * 9, 20);
-                c_btn5.Location = new Point(150, 90);
-                c_btn5.BackColor = Color.Gray; //фон
-                c_btn5.CheckedChanged += C_btn5_CheckedChanged;
+                    c_btn2 = new CheckBox();
+                    c_btn2.Size = new Size(100, 100);
+                    try { c_btn2.Image = Image.FromFile(@"..\..\Images\about.png"); } catch { }
+                    c_btn2.Location = new Point(310, 450);
 
 
+                    c_btn3 = new CheckBox();
+                    c_btn3.Size = new Size(100, 100);
+                    try { c_btn3.Image = Image.FromFile(@"..\..\Images\vazno.jpg"); } catch { }
+                    c_btn3.Location = new Point(250, 250);
+                    c_btn3.CheckedChanged += C_btn3_CheckedChanged;
 
-                //Чтобы показывалось ну чтобы видно было
-                this.Controls.Add(c_btn1);
-                this.Controls.Add(c_btn2);
-                this.Controls.Add(c_btn3);
-                this.Controls.Add(c_btn4);
-                this.Controls.Add(c_btn5);
+                    c_btn4 = new CheckBox();
+                    c_btn4.Text = "Heleda teema";
+                    c_btn4.Size = new Size(c_btn4.Text.Length * 9, 20);
+                    c_btn4.Location = new Point(150, 60);
+                    c_btn4.BackColor = Color.LightGray; //фон
+                    c_btn4.CheckedChanged += C_btn4_CheckedChanged;
+
+                    c_btn5 = new CheckBox();
+                    c_btn5.Text = "Tumeda teema";
+                    c_btn5.Size = new Size(c_btn5.Text.Length * 9, 20);
+                    c_btn5.Location = new Point(150, 90);
+                    c_btn5.BackColor = Color.Gray; //фон
+                    c_btn5.CheckedChanged += C_btn5_CheckedChanged;
 
 
 
+                    //Чтобы показывалось ну чтобы видно было
+                    this.Controls.Add(c_btn1);
+                    this.Controls.Add(c_btn2);
+                    this.Controls.Add(c_btn3);
+                    this.Controls.Add(c_btn4);
+                    this.Controls.Add(c_btn5);
+                }
             }
             else if (e.Node.Text == "Radionupp")
             {
-                r_btn1 = new RadioButton();
-                r_btn1.Text = "Must teema";
-                r_btn1.Location = new Point(200, 420);
-                r_btn2 = new RadioButton();
-                r_btn2.Text = "Valge teema";
-                r_btn2.Location = new Point(200, 440);
-                this.Controls.Add(r_btn1);
-                this.Controls.Add(r_btn2);
-                r_btn1.CheckedChanged += new EventHandler(r_btn_Checked);
-                r_btn2.CheckedChanged += new EventHandler(r_btn_Checked);
+                if (r_btn1 == null)
+                {
+                    r_btn1 = new RadioButton();
+                    r_btn1.Text = "Must teema";
+                    r_btn1.Location = new Point(200, 420);
+                    r_btn2 = new RadioButton();
+                    r_btn2.Text = "Valge teema";
+                    r_btn2.Location = new Point(200, 440);
+                    this.Controls.Add(r_btn1);
+                    this.Controls.Add(r_btn2);
+                    r_btn1.CheckedChanged += new EventHandler(r_btn_Checked);
+                    r_btn2.CheckedChanged += new EventHandler(r_btn_Checked);
 
 
 
-                // мои кнопки
-                r_btn3 = new RadioButton();
-                r_btn3.Text = "BMW";
-                r_btn3.Location = new Point(200, 480);
-                r_btn4 = new RadioButton();
-                r_btn4.Text = "Mercedes";
-                r_btn4.Location = new Point(200, 500);
+                    // мои кнопки
+                    r_btn3 = new RadioButton();
+                    r_btn3.Text = "BMW";
+                    r_btn3.Location = new Point(200, 480);
+                    r_btn4 = new RadioButton();
+                    r_btn4.Text = "Mercedes";
+                    r_btn4.Location = new Point(200, 500);
 
-                //отоброжение
-                this.Controls.Add(r_btn3);
-                this.Controls.Add(r_btn4);
+                    //отоброжение
+                    this.Controls.Add(r_btn3);
+                    this.Controls.Add(r_btn4);
 
-                //функции
-                r_btn3.CheckedChanged += new EventHandler(r_btn_Checked2);
-                r_btn4.CheckedChanged += new EventHandler(r_btn_Checked2);
-
+                    //функции
+                    r_btn3.CheckedChanged += new EventHandler(r_btn_Checked2);
+                    r_btn4.CheckedChanged += new EventHandler(r_btn_Checked2);
+                }
             }
+            //-----------------------------------------------------------------------------------------------------
+            //Ткустовое окно
             else if (e.Node.Text == "MessageBox")
             {
 
@@ -275,42 +266,143 @@ namespace FormElements
                     MessageBox.Show("Veel MessageBox", "Kõige lihtsam aken");
                 }
             }
+            //-----------------------------------------------------------------------------------------------------
+            //ЭТО МОЕ !!!
+            else if (e.Node.Text == "Meie Tekst Box!!!!")
+            {
+
+
+                MessageBox.Show("MessageBox", "Nikita text aken!");
+                var answer = MessageBox.Show("Tahad minu näha?????", "Aken koos nupudega", MessageBoxButtons.YesNo);
+                if (answer == DialogResult.Yes)
+                {
+                    string text = Interaction.InputBox("Räägi kõik oma saladused!", "Saladuste kasti", "Mingi tekst");
+                    if (MessageBox.Show("Tahad mulle saladust rääkida?", "Teksti salvestamine", MessageBoxButtons.OKCancel) == DialogResult.OK)
+                    {
+                        lbl.Text = text;
+                        Controls.Add(lbl);
+                    }
+                    else
+                    {
+                        lbl.Text = "Siis mina lisan oma teksti!";
+                        Controls.Add(lbl);
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Veel MessageBox", "Kõige lihtsam aken");
+                }
+            }
+
+
+
+            //-----------------------------------------------------------------------------------------------------
+            // вкладки по типку сайта
             else if (e.Node.Text == "Kaart")
             {
-                tabC = new TabControl();
-                tabC.Location = new Point(450, 50);
-                tabC.Size = new Size(300, 200);
-                tabP1 = new TabPage("TTHK");
-                WebBrowser wb = new WebBrowser();
-                wb.Url = new Uri("https://www.tthk.ee/");
-                tabP1.Controls.Add(wb);
-                tabP2 = new TabPage("Teine");
-                //Teeme ise!
-                tabP3 = new TabPage("+");
-                tabP3.DoubleClick += TabP3_DoubleClick;
-                tabC.Controls.Add(tabP1);
-                tabC.Controls.Add(tabP2);
-                tabC.Controls.Add(tabP3);
-                this.Controls.Add(tabC);
-                tabC.Selected += TabC_Selected;
-                tabC.DoubleClick += TabC_DoubleClick;
+                if (tabC == null)
+                {
+                    tabC = new TabControl();
+                    tabC.Location = new Point(450, 50);
+                    tabC.Size = new Size(300, 200);
+                    tabP1 = new TabPage("TTHK");
+                    WebBrowser wb = new WebBrowser();
+                    try { wb.Url = new Uri("https://www.tthk.ee/"); } catch { }
+                    tabP1.Controls.Add(wb);
+                    tabP2 = new TabPage("Teine");
+                    //Teeme ise!
+                    tabP3 = new TabPage("+");
+                    tabP3.DoubleClick += TabP3_DoubleClick;
+                    tabC.Controls.Add(tabP1);
+                    tabC.Controls.Add(tabP2);
+                    tabC.Controls.Add(tabP3);
+                    this.Controls.Add(tabC);
+                    tabC.Selected += TabC_Selected;
+                    tabC.DoubleClick += TabC_DoubleClick;
+                }
             }
+
+            //-----------------------------------------------------------------------------------------------------
+            //мое!!!!!!!!!!!!!!!!!
+
+            else if (e.Node.Text == "Meie TabControl")
+            {
+                if (tabC == null)
+                {
+                    tabC = new TabControl();
+                    tabC.Location = new Point(150, 50);
+                    tabC.Size = new Size(400, 300);
+
+                    // вкладка 1
+                    tabP1 = new TabPage("Info minust");
+
+                    Label lblInfo = new Label();
+                    lblInfo.Text = "Tere! Mina olen Nikita, ma tahan saada tarkvaraarendajaks.";
+                    lblInfo.Location = new Point(20, 20);
+                    lblInfo.AutoSize = true;
+                    tabP1.Controls.Add(lblInfo);
+
+                    PictureBox pb = new PictureBox();
+                    try { pb.Image = Image.FromFile(@"..\..\Images3\vkladka1.jpg"); } catch { }
+                    pb.Location = new Point(20, 60);
+                    pb.Size = new Size(150, 150);
+                    pb.SizeMode = PictureBoxSizeMode.StretchImage;
+                    tabP1.Controls.Add(pb);
+
+                    // вкладка 2
+                    tabP2 = new TabPage("Meie Kool");
+
+                    Label lbl2 = new Label();
+                    lbl2.Text = "See on meie kool:";
+                    lbl2.Location = new Point(20, 20);
+                    lbl2.AutoSize = true;
+                    tabP2.Controls.Add(lbl2);
+
+                    PictureBox pb2 = new PictureBox();
+                    try { pb2.Image = Image.FromFile(@"..\..\Images3\TTHK.jpg"); } catch { }
+                    pb2.Location = new Point(20, 60);
+                    pb2.Size = new Size(300, 150);
+                    pb2.SizeMode = PictureBoxSizeMode.StretchImage;
+                    tabP2.Controls.Add(pb2);
+
+                    tabP3 = new TabPage("+");
+                    tabP3.DoubleClick += TabP3_DoubleClick;
+
+
+                    tabC.Controls.Add(tabP1);
+                    tabC.Controls.Add(tabP2);
+                    tabC.Controls.Add(tabP3);
+
+                    this.Controls.Add(tabC);
+
+                    // события
+                    tabC.DoubleClick += TabC_DoubleClick;
+                }
+            }
+
+
+
+            //-----------------------------------------------------------------------------------------------------
             else if (e.Node.Text == "ListBox")
             {
-                lb = new ListBox();
-                lb.Items.Add("Roheline");
-                lb.Items.Add("Punane");
-                lb.Items.Add("Sinine");
-                lb.Items.Add("Hall");
-                lb.Items.Add("Kollane");
-                lb.Location = new Point(150, 120);
-                lb.SelectedIndexChanged += new EventHandler(ls_SelectedIndexChanged);
-                this.Controls.Add(lb);
+                if (lb == null)
+                {
+                    lb = new ListBox();
+                    lb.Items.Add("Talv");
+                    lb.Items.Add("Kevad");
+                    lb.Items.Add("Suvi");
+                    lb.Items.Add("Sügis");
+                    lb.Location = new Point(150, 120);
+                    lb.SelectedIndexChanged += Lb_SelectedIndexChanged;
+                    this.Controls.Add(lb);
+                }
             }
+
+
             else if (e.Node.Text == "DataGridView")
             {
                 DataSet ds = new DataSet("XML fail. Menüü");
-                ds.ReadXml(@"..\..\Images\menu.xml");
+                try { ds.ReadXml(@"..\..\Images\menu.xml"); } catch { }
                 DataGridView dg = new DataGridView();
                 dg.Width = 400;
                 dg.Height = 160;
@@ -324,29 +416,63 @@ namespace FormElements
             {
                 MainMenu menu = new MainMenu();
                 MenuItem menuFile = new MenuItem("File");
+
+                // Paatk välja
                 menuFile.MenuItems.Add("Exit", new EventHandler(menuFile_Exit_Select));
+
+                // Paatk "Info programmi kohta"
+                menuFile.MenuItems.Add("Info programmi kohta", new EventHandler(MenuAbout_Select));
+
+                // Paatk "Kontakt"
+                menuFile.MenuItems.Add("Kontakt", new EventHandler(MenuContact_Select));
+
                 menu.MenuItems.Add(menuFile);
                 this.Menu = menu;
-                //
             }
         }
 
-        private void menuFile_Exit_Select(object sender, EventArgs e)
-        {
-            this.Close();
-        }
 
-        private void ls_SelectedIndexChanged(object sender, EventArgs e)
+        private void Lb_SelectedIndexChanged(object sender, EventArgs e)
         {
+
             switch (lb.SelectedItem.ToString())
             {
-                case ("Sinine"): tree.BackColor = Color.Blue; break;
-                case ("Kollane"): tree.BackColor = Color.Yellow; break;
-                case ("Punane"): tree.BackColor = Color.Red; break;
-                case ("Hall"): tree.BackColor = Color.Gray; break;
-                case ("Roheline"): tree.BackColor = Color.Green; break;
+                case "Talv":
+                    tree.BackColor = Color.Blue;
+                    this.BackColor = Color.Gray;
+                    break;
+                case "Kevad":
+                    tree.BackColor = Color.LightGreen;
+                    this.BackColor = Color.Gray;
+                    break;
+                case "Suvi":
+                    tree.BackColor = Color.LightGreen;
+                    this.BackColor = Color.LightPink;
+                    break;
+                case "Sügis":
+                    tree.BackColor = Color.Orange;
+                    this.BackColor = Color.LightGray;
+                    break;
             }
         }
+
+        //-------------тут для меню все---------------------------------------------------------------------------------
+        private void menuFile_Exit_Select(object sender, EventArgs e)
+        {
+            this.Close(); // sulgeb akna
+        }
+
+        private void MenuAbout_Select(object sender, EventArgs e)
+        {
+            MessageBox.Show("Programm on loodud Nikita poolt C# elementide demonstreerimiseks.", "Info programmi kohta");
+        }
+
+        private void MenuContact_Select(object sender, EventArgs e)
+        {
+            MessageBox.Show("Minuga saab ühendust e-posti aadressil:\nnikita.orlenko234@gmail.com", "Kontakt");
+        }
+
+
 
         private void TabC_Selected(object sender, TabControlEventArgs e)
         {
@@ -377,13 +503,13 @@ namespace FormElements
         //Радио кнопки
         private void r_btn_Checked(object sender, EventArgs e)
         {
-            if (r_btn1.Checked)
+            if (r_btn1 != null && r_btn1.Checked)
             {
                 this.BackColor = Color.Black;
                 r_btn2.ForeColor = Color.White;
                 r_btn1.ForeColor = Color.White;
             }
-            else if (r_btn2.Checked)
+            else if (r_btn2 != null && r_btn2.Checked)
             {
                 this.BackColor = Color.White;
                 r_btn2.ForeColor = Color.Black;
@@ -394,13 +520,13 @@ namespace FormElements
         //Радио кнопки мои
         private void r_btn_Checked2(object sender, EventArgs e)
         {
-            if (r_btn3.Checked)
+            if (r_btn3 != null && r_btn3.Checked)
             {
-                pic.Image = Image.FromFile(@"..\..\Images3\black_theme_image.jpg");
+                try { pic.Image = Image.FromFile(@"..\..\Images3\bmw.jpg"); } catch { }
             }
-            else if (r_btn4.Checked)
+            else if (r_btn4 != null && r_btn4.Checked)
             {
-                pic.Image = Image.FromFile(@"..\..\Images3\white_theme_image.jpg");
+                try { pic.Image = Image.FromFile(@"..\..\Images3\mercedes.jpg"); } catch { }
             }
         }
         //-------------------------------------------------------------------------------------
@@ -412,7 +538,7 @@ namespace FormElements
             if (t)
             {
                 this.Size = new Size(1000, 1000);
-                pic.BorderStyle = BorderStyle.Fixed3D;
+                if (pic != null) pic.BorderStyle = BorderStyle.Fixed3D;
                 c_btn1.Text = "Teeme väiksem";
                 c_btn1.Font = new Font("Arial", 36, FontStyle.Bold);
                 t = false;
@@ -429,13 +555,13 @@ namespace FormElements
         //функуия для чекбокса 3 чтобы при нажатии красный цвет был в бэкграунде
         private void C_btn3_CheckedChanged(object sender, EventArgs e)
         {
-            if (c_btn3.Checked)
+            if (c_btn3 != null && c_btn3.Checked)
             {
-                this.BackColor = Color.Red; // Красный фон окна
+                this.BackColor = Color.Red;
             }
             else
             {
-                this.BackColor = SystemColors.Control; // Исходный цвет окна
+                this.BackColor = SystemColors.Control;
             }
         }
         //функуия для чекбокса 4 и 5 чтобы при нажатии темная или свтелая тема была
@@ -443,11 +569,11 @@ namespace FormElements
 
         private void C_btn4_CheckedChanged(object sender, EventArgs e)
         {
-            if (c_btn4.Checked)
+            if (c_btn4 != null && c_btn4.Checked)
             {
                 this.BackColor = Color.LightGray;
                 //  снять выделение с темного чтобы не конфликтовали
-                c_btn5.Checked = false;
+                if (c_btn5 != null) c_btn5.Checked = false;
             }
             else
             {
@@ -458,11 +584,11 @@ namespace FormElements
 
         private void C_btn5_CheckedChanged(object sender, EventArgs e)
         {
-            if (c_btn5.Checked)
+            if (c_btn5 != null && c_btn5.Checked)
             {
                 this.BackColor = Color.Gray;
                 // убрал выделение с светлого чтобы не было одновременно двух режимов
-                c_btn4.Checked = false;
+                if (c_btn4 != null) c_btn4.Checked = false;
             }
             else
             {
@@ -472,7 +598,3 @@ namespace FormElements
         }
     }
 }
-
-
-
-
